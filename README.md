@@ -31,9 +31,7 @@ This project is for educational and research purposes only, conducted on hardwar
   - [BF20A6 Register Description](#byd-bf20a6-live-register-tuning-reference)
   - [Usage Example](#example-usage)
   - [Compilation Instruction](#instructions-for-compiling-locally)
-- [Disclaimer](#disclaimer)
-- []
-  
+- [References](#references)
 
 ---
 
@@ -696,15 +694,15 @@ This worked on the first try, but the camera output was a bit off. It was as if 
 You can try out this firmware by flashing the attached binary [`OpenTXW81X_dev.bin`](/Firmware_dump/OpenTXW81X_dev.bin) via Ck-link. Currently, the firmware lacks any power latching code and should be implemented via autoexec.bat after booting. This firmware assumes that your MCU is powered ON (LDO EN pulled HIGH or Power button pressed).
 
 > \- [`UART boot log with device running OPENTXW81X fiwmare`](./logs/OpenTXW81X.log) (The uart TX and RX pins are also swapped, connect your USB-UART's RX to devices RX pad with baud setting of 921600.)
- 
+
 While at it, I also implemented functions to read from and write to the camera's I2C registers, which allow tweaking the settings. Here is the summarized register table extracted from the datasheet. Although not tested on other sensors, it should work on devices with both the 8-bit and 16-bit addresses.
- 
+
 ### BYD BF20A6 Live Register Tuning Reference
- 
+
 All registers below can be written or read live from the OpenBeken console using `CamSetReg <reg> <val>` and `CamGetReg <reg>` (7-bit I2C address `0x6E`).
- 
+
 #### Image Look (Brightness, Contrast, Color, Sharpness)
- 
+
 | Register        | Name                        | Init / Default  | Description & Example Values                                                                                                              |
 | :-------------- | :-------------------------- | :-------------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
 | `0x6F`          | `BRIGHT_ALL`                |  `0x00` (def)   | Global brightness offset. Bit 6 = sign (`1` = `+`, `0` = `-`), bits `[5:0]` = magnitude. Try `0x58` (+24) or `0x18` (-24).                |
@@ -712,9 +710,9 @@ All registers below can be written or read live from the OpenBeken console using
 | `0xB1` / `0xB2` | `CB_COEF_NF` / `CR_COEF_NF` | `0xC8` / `0xC0` | Color saturation (normal light). `0x00` = monochrome, `0x60` = muted, `0xF0` = vivid.                                                     |
 | `0x78`          | `EgeCtr2`                   |     `0x12`      | Edge sharpening gain (high nibble = positive edges, low nibble = negative edges). Try `0x00` (off) to `0x55` (crisp).                     |
 | `0x70`          | `IntCtr`                    |  `0x0F` (def)   | Spatial filter toggles (`1` = on): Bit 3 Edge, Bit 2 Cluster, Bit 1 Bad-Pixel, Bit 0 LPF Denoise. Try `0x00` for unfiltered detail/noise. |
- 
+
 #### Exposure, Gain & White Balance
- 
+
 | Register      | Name                           |      Init / Default      | Description & Example Values                                                                                                                      |
 | :------------ | :----------------------------- | :----------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `0x24`        | `AE_TAR1`                      |          `0x3C`          | Auto-exposure target brightness. Try `0x28` (darker, preserves highlights) to `0x60` (brighter).                                                  |
@@ -724,9 +722,9 @@ All registers below can be written or read live from the OpenBeken console using
 | `0x99`        | `DIG_GAIN_I2C`                 |       `0x10` (def)       | Digital gain multiplier (enable Bit 1 in `0x13` if needed).                                                                                       |
 | `0xA0`        | `AWB_CTR_SET`                  |          `0x09`          | Bit 0 enables Auto White Balance. Write `0x08` to freeze AWB, then tune `0x01` (`BLUE_GAIN`, init `0x1A`) and `0x02` (`RED_GAIN`, init `0x15`).   |
 | `0x34`–`0x36` | `R_COEF` / `G_COEF` / `B_COEF` | `0x48` / `0x40` / `0x40` | Radial lens-shading correction per channel. Set all three to `0x00` to see raw lens vignetting.                                                   |
- 
+
 #### Effects, Orientation & ISP Debug Modes
- 
+
 | Register | Name        | Init / Default | Description & Example Values                                                                                                                                            |
 | :------- | :---------- | :------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `0x4A`   | `SC_CNTL0D` |     `0x00`     | Orientation: Bit 3 = Horizontal Mirror, Bit 2 = Vertical Flip (`0x04` flip, `0x08` mirror, `0x0C` 180°).                                                                |
@@ -734,18 +732,20 @@ All registers below can be written or read live from the OpenBeken console using
 | `0xF1`   | `ISPBYPS`   |  `0x00` (def)  | ISP stage bypass (`1` = disable): Bit 6 Contrast, Bit 5 Saturation, Bit 3 Color Matrix, Bit 1 Gamma, Bit 0 Lens Shading.                                                |
 | `0xEF`   | `SKIN_CTR`  |  `0x04` (def)  | On-chip skin detector. Write `0x05` to mask everything except skin tones; `0x06` highlights AWB white pixels.                                                           |
 | `0xB6`   | `TEST_MODE` |  `0x00` (def)  | Built-in test patterns: `0x00` normal, `0x01` vertical bars, `0x10` horizontal bars, `0x20` vertical ramp, `0x30` horizontal ramp, `0x40` solid fill (value in `0xB7`). |
- 
+
 #### Live Read-Only Telemetry (`CamGetReg`)
- 
+
 | Register        | Name                             | Access | Description                                      |
-| :-------------- | :-------------------------------- | :----: | :----------------------------------------------- |
+| :-------------- | :------------------------------- | :----: | :----------------------------------------------- |
 | `0x88`          | `Y_AVER`                         |   RO   | Current frame average luminance (`0x00`–`0xFF`). |
 | `0x8C` / `0x8D` | `INT_TIM[12:8]` / `INT_TIM[7:0]` |   RO   | Active 13-bit integration (shutter) time.        |
 | `0x06` / `0x07` | `DARKE_AVER` / `DARKO_AVER`      |   RO   | Live dark-row black levels (even / odd columns). |
 | `0xFC` / `0xFD` | `PIDH` / `PIDL`                  |   RO   | Product ID (`0x20` / `0xA6`).                    |
- 
+
 > **Tip:** Writing `CamSetReg 0xF2 0x01` triggers a soft reset back to raw silicon defaults (not the driver init table); reboot the device to restore the tuned init values.
+
 #### Example Usage
+
 ```
 startDriver TXWCAM
 TXWCAM_SwapD5D6 1
@@ -754,7 +754,9 @@ CamSetReg 0xB6 0x20
 ```
 
 ### Instructions for compiling locally
+
 Currently, the changes are not merged with the main branches of OpenBK7231T and OpenTXW81x. It is advised to flash the provided binary. If you'd like to compile the binaries locally instead, check out the instructions below.
+
 ```sh
   $ mkdir OpenTXW_Git && cd OpenTXW_Git
   $ git clone https://github.com/nand2624/OpenBK7231T_App && cd OpenBK7231T_App
@@ -771,7 +773,7 @@ Currently, the changes are not merged with the main branches of OpenBK7231T and 
   $ git switch OpenEarCam
   $ cd ../../
 
-  $ make APP_VERSION=dev OpenTXW81X 
+  $ make APP_VERSION=dev OpenTXW81X
   # The binaries should be saved in output folder.
 ```
 
@@ -793,5 +795,3 @@ Currently, the changes are not merged with the main branches of OpenBK7231T and 
 - Xuantie community downloads (needs login)
   - https://www.xrvm.cn/community/download?id=4453644425750450176 (Debug-server)
   - https://www.xrvm.cn/community/download?id=4478329920585535488 (CDK)
-
-
