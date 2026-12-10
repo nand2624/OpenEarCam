@@ -1,6 +1,14 @@
-# [TXW816 Based Otoscope] — Hardware/Software Reverse Engineering
+# TXW816-Based Otoscope — Hardware/Software Reverse Engineering
 
-> Reverse engineering the Taixin TXW816 based MO-Link IP camera otoscope for enabling custom configuration
+> Reverse engineering the Taixin TXW816-based MO-Link IP camera otoscope for enabling custom configuration
+
+---
+
+## ⚠️ Disclaimer
+
+This project is for educational and research purposes only, conducted on hardware I legally own. Any vulnerabilities discovered are documented for defensive and informational purposes. This repository does not endorse or facilitate unauthorized access to devices you do not own or lack explicit permission to test.
+
+---
 
 ## Table of Contents
 
@@ -22,7 +30,10 @@
 - [Running OpenTXW81x (OpenBeken)](#running-opentxw81xopenbeken)
   - [BF20A6 Register Description](#byd-bf20a6-live-register-tuning-reference)
   - [Usage Example](#example-usage)
+  - [Compilation Instruction](#instructions-for-compiling-locally)
 - [Disclaimer](#disclaimer)
+- []
+  
 
 ---
 
@@ -684,7 +695,7 @@ This worked on the first try, but the camera output was a bit off. It was as if 
  
 You can try out this firmware by flashing the attached binary [`OpenTXW81X_dev.bin`](/Firmware_dump/OpenTXW81X_dev.bin) via Ck-link. Currently, the firmware lacks any power latching code and should be implemented via autoexec.bat after booting. This firmware assumes that your MCU is powered ON (LDO EN pulled HIGH or Power button pressed).
 
-> The uart TX and RX pins are also swapped, connect your USB-UART's RX to devices RX pad with baud setting of 921600.
+> \- [`UART boot log with device running OPENTXW81X fiwmare`](./logs/OpenTXW81X.log) (The uart TX and RX pins are also swapped, connect your USB-UART's RX to devices RX pad with baud setting of 921600.)
  
 While at it, I also implemented functions to read from and write to the camera's I2C registers, which allow tweaking the settings. Here is the summarized register table extracted from the datasheet. Although not tested on other sensors, it should work on devices with both the 8-bit and 16-bit addresses.
  
@@ -741,9 +752,7 @@ TXWCAM_SwapD5D6 1
 CamGetReg 0xFC
 CamSetReg 0xB6 0x20
 ```
-> Currently, the changes are not merged with the main branches of OpenBK7231T and OpenTXW81x. If you want to compile the code yourself, check out the forked versions of the repos here:
-[`Openbeken_fork`](https://github.com/nand2624/OpenBK7231T_App), [`OpenTXW81x_fork`](https://github.com/nand2624/txw81xcam)
- 
+
 ### Instructions for compiling locally
 Currently, the changes are not merged with the main branches of OpenBK7231T and OpenTXW81x. It is advised to flash the provided binary. If you'd like to compile the binaries locally instead, check out the instructions below.
 ```sh
@@ -785,6 +794,4 @@ Currently, the changes are not merged with the main branches of OpenBK7231T and 
   - https://www.xrvm.cn/community/download?id=4453644425750450176 (Debug-server)
   - https://www.xrvm.cn/community/download?id=4478329920585535488 (CDK)
 
-## Disclaimer
 
-This project is for educational/research purposes on hardware I legally own. Any vulnerabilities found are documented for defensive/informational purposes. This repository does not endorse unauthorized access to devices you do not own or lack permission to test.
