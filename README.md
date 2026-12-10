@@ -3,6 +3,7 @@
 > Reverse engineering the Taixin TXW816 based MO-Link IP camera otoscope for enabling custom configuration
 
 ## Table of Contents
+
 - [Overview](#overview)
 - [Device Information](#device-information)
 - [Tools](#hardware-findings)
@@ -18,6 +19,9 @@
   - [OTA Firmware Update](#wifi-ota-update-wifi_otapy)
 - [Vulnerabilities / Observations](#security--practical-risk-assessment)
 - [Android App and Demo clips](#android-app-usage)
+- [Running OpenTXW81x (OpenBeken)](#running-opentxw81xopenbeken)
+  - [BF20A6 Register Description](#byd-bf20a6-live-register-tuning-reference)
+  - [Usage Example](#example-usage)
 - [Disclaimer](#disclaimer)
 
 ---
@@ -26,7 +30,7 @@
 
 I recently came across these cheap Wi-Fi-based otoscope cameras, which seemed like a bargain purely in terms of hardware performance. Although the actual functionality delivered by the product claims is somewhat underwhelming, its low price point (350-400rs / $3-$4) makes it justifiable.
 
-These cameras are designed for ear wax removal and are intended to be used inside the ear canals. I am not here to judge whether it is safe to put it in your ear or not; I am purely interested in evaluating the hardware and software components. 
+These cameras are designed for ear wax removal and are intended to be used inside the ear canals. I am not here to judge whether it is safe to put it in your ear or not; I am purely interested in evaluating the hardware and software components.
 
 ## Device Information
 
@@ -35,20 +39,22 @@ These cameras are designed for ear wax removal and are intended to be used insid
 | brand / model     | AIR-ES (some devices also identify as iTiMo)           |
 | Manufacturer      | MoLink Technology                                      |
 | Wifi mode         | AP mode (default), STA mode (requires reconfiguration) |
-| PCB markings      | ES V1.1 (2025-05-18) , iTiMo XJY-Y25A-3H (2025-2-24)   |  |
+| PCB markings      | ES V1.1 (2025-05-18) , iTiMo XJY-Y25A-3H (2025-2-24)   |
 | Main SoC          | Taixin TXW816                                          |
 | Flash/EEPROM chip | built-in SPI flash (1MB)                               |
 | Connectivity      | Wi-Fi/BLE                                              |
 | OS/SDK base       | Rhino RTOS? / hgSDK-v2.5.1.7-31060                     |
 
-## Tools 
+## Tools
 
 **Hardware**
+
 - CP2102 USB-UART for UART interface.
 - STM32F103 dev board running cjacker's [cklink port](https://github.com/cjacker/cklink-lite-fw-convertor) for firmware dumping and flashing.
 - Pi HQ Camera with 100x lens for close-up captures.
- 
+
 **Software**
+
 - LLM's (Gemini:Argon and Claude:Sonnet 5) to handle most of the decompilation, debugging, script generation and app creation.
 - Ghidra (version 12.2 with CSKY addon) for cross verifying llm decompilation.
 - Network Analyzer, PCAPdroid and Wireshark for analyzing ip address, ports and packets.
@@ -74,15 +80,11 @@ The AIR-ES version is clearly optimized for cost efficiency, and its hardware re
    iTiMo on Top and AIR-ES at Bottom
 </p>
 
-
 <p float = "left">
   <img src="./Pics/DSH3_Accel.png" width = "49%" style="margin-right: 10px;" />
   <img src="./Pics/SC70A_Accel.png" width="49%" />
    Accelerometers: LISD3H" from iTiMo on left and "SC7A20"(guess) from AIR-ES on right
 </p>
-
-
-
 
 These are all of the hardware dissimilarities. Both models appear to use the same DVP camera sensor: BYD BF20A6 (I'm not 100% certain — this was a guess from Claude based on the I2C address. However, reverse-searching the part number reveals multiple Chinese OEM manufacturers advertising otoscopes that use the same sensor, and the silkscreen on the iTiMo's FFC also lends some validation).
 
@@ -99,8 +101,6 @@ These are all of the hardware dissimilarities. Both models appear to use the sam
   BGA-20 2mm x 2.5mm DVP VGA Sensor (probably BYD BF20A6)
 </p>
 
-
-
 ### Testpoints
 
 | Function   | Pad Silkscreen                 |
@@ -110,22 +110,20 @@ These are all of the hardware dissimilarities. Both models appear to use the sam
 | Power      | USB Vin, BAT, 3.3V, GND        |
 | Other      | PA8, KEY (connected to button) |
 
-
-
-## UART Boot Logs 
+## UART Boot Logs
 
 These UART logs are captured with device running AIR-ES firmware with custom configuration.
 
-\-  [`Single press log`](./logs/uart_single_press.log)
+\- [`Single press log`](./logs/uart_single_press.log)
 
-\-  [`AP mode long press`](./logs/uart_long_press_ap_mode.log)
+\- [`AP mode long press`](./logs/uart_long_press_ap_mode.log)
 
 \- [`STA mode long press`](./logs/uart_long_press_sta_mode.log)
 
 \- [`OTA update log`](./logs/ota.log)
 
 - Baud rate: 921600
-- Notable output : [OTA_MSG] OTA_NUM:1  ota_version:31061; OTA_NUM ping-pongs (0,1) with each OTA while ota_version increments.
+- Notable output : [OTA_MSG] OTA_NUM:1 ota_version:31061; OTA_NUM ping-pongs (0,1) with each OTA while ota_version increments.
 
 ## Firmware Extraction Process
 
@@ -139,11 +137,11 @@ I initially had an STM32F103C6 board, which turned out to be incompatible, and h
 
 If you're on Linux/macOS, use the T-Head/XuanTie Debug Server. You can find it in the XuanTie community downloads or on this GitHub [repo](https://github.com/Taixin-Semiconductor/XuanTie-DebugServer).
 
-``` sh
+```sh
 sudo ./DebugServerConsole -flash-algorithm Taixin_TXW81X_FLASH_ALGORITHM.elf
 +---                                                    ---+
 |  XuanTie Debugger Server (Build: Jun  3 2026, Linux)      |
-   User   Layer Version : 5.18.10 
+   User   Layer Version : 5.18.10
    Target Layer version : 2.0
 |  Copyright (C) 2026 Hangzhou C-SKY MicroSystems Co., Ltd.|
 +---                                                    ---+
@@ -168,7 +166,7 @@ GDB connection command for CPUs(CPU0):
 	target remote 192.168.0.200:1025
 
 ****************  DebuggerServer Commands List **************
-print target 
+print target
 	Show target info(Get L2 Cache info for CPUs used CPUIDv6).
 help/h
 	Show help information for all supported commands.
@@ -190,14 +188,14 @@ Dump success.
 DebuggerServer$ flash program -b -f ../Bin/earcam.bin -a 0x0 -v
 flash program -b -f ../Bin/earcam.bin -a 0x0 -v
 Program success.
-DebuggerServer$ 
+DebuggerServer$
 
-``` 
+```
 
 #### Common Issues While Flashing/Extraction
 
 - The stock firmware on the earcam tends to lower its clock shortly after boot, likely as part of a power-saving routine. This interferes with the CK-Link interface when running at higher clock speeds like 1200kHz. The workaround is to first read a small chunk of data at a slower clock (around 50k) — this is enough to load the algorithm into SRAM and run its init routine, which raises the chip's clock speed back up. After that, you can increase the debug clock and perform the actual flash/dump operations reliably. Note that this resets each time you disconnect, so you'll need to repeat the warm-up step on reconnect.
-- If you're unsure whether you're hitting this clock issue or something else, you can verify directly: halt the target, write a known test value to the algorithm's RAM region (e.g. `set *0x20000000=0x12345678`), then read it back (`print /x *0x20000000`). At a bad clock speed the readback comes back corrupted (e.g. `0x00000000` instead of what you wrote) — confirming the link can't reliably write/read that memory at the current speed, which is what causes the dump/erase/program operation to fail with the following error  `ERROR: Load Flash Algorithm File: Failed to load algorithm to target.
+- If you're unsure whether you're hitting this clock issue or something else, you can verify directly: halt the target, write a known test value to the algorithm's RAM region (e.g. `set *0x20000000=0x12345678`), then read it back (`print /x *0x20000000`). At a bad clock speed the readback comes back corrupted (e.g. `0x00000000` instead of what you wrote) — confirming the link can't reliably write/read that memory at the current speed, which is what causes the dump/erase/program operation to fail with the following error `ERROR: Load Flash Algorithm File: Failed to load algorithm to target.
 Can't run FlashAlgorithm to bkpt_label, restore destoryed registers and memory.`
 
 - As a rough benchmark: at 50kHz, expect around 30 minutes to read 1MB; at a stable 1200kHz this drops to roughly 1–2 minutes.
@@ -205,19 +203,16 @@ Can't run FlashAlgorithm to bkpt_label, restore destoryed registers and memory.`
 - If you're making your own CK-Link with an STM32 Blue Pill, watch out for incompatible/fake STM32F103 chips. Some boards use the lower-density C6 variant instead of C8, which doesn't have enough flash to hold the firmware. Others labeled as STM32F103C8 are actually re-branded HK32F103 controllers — these accept the firmware but fail to enumerate over USB due to register mismatches.
 - Both the GUI and command-line versions rely on flash algorithms provided by the manufacturer. For the TXW816, this is part of the SDK provided by Taixin. Alternatively, you can get access to the SDK via this repo: [`divadiow/txw81xcam`](https://github.com/divadiow/txw81xcam/tree/main).
 - If you install the Linux DebugServer via the shell script, it tends to place a CK-Link config file (often a symlink) inside `/etc/ld.so.conf.d`. This conflicts with MTP and often results in MTP devices (e.g. Android File Transfer) not being recognized by the PC. The fix is to remove the file and run `sudo ldconfig`. Verify it worked by running `mtp-detect` — this should list the connected device(s).
+- After using the chip erase command `flash erase -c`, the flash write fails although the Debugger says program success. This can be verified by reading a chunk of flash with `flash dump` command. If it is all `FF FF`, power cycle the chip and flash again without the erase command.
 
 ## Firmware Analysis / Decompiled Findings
 
 ### AT Command Reference
 
-
 The extracted binary contains all the AT commands used by the device; these can be easily viewed by enabling ASCII view in your hex editor. For convenience, I have grouped every AT command found in the AIR-ES binary with its corresponding function.
-
-
 
 <details>
 <summary ><b>System & Boot Control </b></summary>
-
 
 | Command          | Description                                                                |
 | :--------------- | :------------------------------------------------------------------------- |
@@ -228,12 +223,10 @@ The extracted binary contains all the AT commands used by the device; these can 
 | `AT+FWUPG`       | Initiates a firmware upgrade (OTA or UART).                                |
 | `AT+REBOOT_TEST` | Runs an automated reboot stress-test loop.                                 |
 
-
 </details>
 
 <details>
 <summary ><b>Wi-Fi Configuration & Connection</b></summary>
-
 
 | Command       | Description                                                                                |
 | :------------ | :----------------------------------------------------------------------------------------- |
@@ -249,26 +242,20 @@ The extracted binary contains all the AT commands used by the device; these can 
 | `AT+PAIR`     | Initiates wireless pairing (such as WPS or SmartConfig).                                   |
 | `AT+MAC_ADDR` | Reads or writes the device's MAC address.                                                  |
 
-
 </details>
 
 <details>
 <summary ><b>Bluetooth (BLE) & Coexistence</b></summary>
-
 
 | Command          | Description                                                                         |
 | :--------------- | :---------------------------------------------------------------------------------- |
 | `AT+BLENC`       | Enables, disables, or configures Bluetooth Low Energy (BLE) functions.              |
 | `AT+BLE_COEXIST` | Configures RF coexistence parameters between Wi-Fi and BLE to prevent interference. |
 
-
 </details>
-
 
 <details>
 <summary ><b>Network & Throughput Diagnostics</b></summary>
-
-
 
 | Command       | Description                                                         |
 | :------------ | :------------------------------------------------------------------ |
@@ -276,14 +263,10 @@ The extracted binary contains all the AT commands used by the device; these can 
 | `AT+ICMPMNTR` | Enables or disables ICMP traffic monitoring.                        |
 | `AT+IPERF2`   | Runs an `iperf2` network bandwidth and throughput performance test. |
 
-
 </details>
-
-
 
 <details>
 <summary ><b>RF, PHY & Production Testing (TX/RX)</b></summary>
-
 
 | Command              | Description                                                                            |
 | :------------------- | :------------------------------------------------------------------------------------- |
@@ -311,10 +294,8 @@ The extracted binary contains all the AT commands used by the device; these can 
 
 </details>
 
-
 <details>
 <summary ><b>MAC Layer & Regulatory Compliance </b></summary>
-
 
 | Command        | Description                                                                            |
 | :------------- | :------------------------------------------------------------------------------------- |
@@ -326,11 +307,11 @@ The extracted binary contains all the AT commands used by the device; these can 
 | `AT+EDCA_TXOP` | Sets the Transmission Opportunity (TXOP) duration limit for Wi-Fi QoS.                 |
 | `AT+MAX_TXCNT` | Sets the maximum number of MAC layer retransmission retries.                           |
 | `AT+PCF_EN`    | Enables or disables Point Coordination Function (PCF) polling mode.                    |
+
 </details>
 
 <details>
 <summary ><b>Multimedia & Storage (Audio/Video)</b></summary>
-
 
 | Command         | Description                                               |
 | :-------------- | :-------------------------------------------------------- |
@@ -355,8 +336,6 @@ The extracted binary contains all the AT commands used by the device; these can 
 
 </details>
 
-
-
 ### Binary / Decompiled Findings
 
 The following findings are based on the AIR-ES binary dump. Later, I was able to extract the diff from the AIR-ES and iTiMo and contrary to my previous assumption in the hardware teardown section, the AIR-ES seems to be running a 10-month older build compared to the iTiMo.
@@ -367,7 +346,7 @@ The following findings are based on the AIR-ES binary dump. Later, I was able to
 
 iTiMo has additional syscfg JSON fields, ie; "tx_power": 25, "tx_lvl": 0 and few extra compiled modules (AT+IPERF2 (hgic_lwiperf), AT+PING, AT+ICMPMNTR, uvc_set_resolution). This does reflect in slightly larger code payload of 13.82 KB (0x62E10 vs 0x5F810).
 
-Anyway, the below analysis will still apply despite small differences.. 
+Anyway, the below analysis will still apply despite small differences..
 
 #### Taixin TXW816 (`hgSDK-v2.5.1.7-31060`) Firmware & Protocol Reference
 
@@ -379,10 +358,11 @@ Anyway, the below analysis will still apply despite small differences..
 
 #### 1. Architecture & Memory Mapping
 
-* **CPU Core & ABI:** C-SKY v2 (`csky:LE:32:abiv2`, Little-Endian)
-* **Total SPI Flash Capacity:** 1 MB (`0x100000` bytes / `1,048,576` bytes)
-* **XIP Execution Base:** The hardware XIP controller maps the active code payload (starting at offset `0x0C00` of the active bank) to Virtual Memory Address **`0x18000000`**.
-* **VMA Conversion Formula (OTA Bank 0):**
+- **CPU Core & ABI:** C-SKY v2 (`csky:LE:32:abiv2`, Little-Endian)
+- **Total SPI Flash Capacity:** 1 MB (`0x100000` bytes / `1,048,576` bytes)
+- **XIP Execution Base:** The hardware XIP controller maps the active code payload (starting at offset `0x0C00` of the active bank) to Virtual Memory Address **`0x18000000`**.
+- **VMA Conversion Formula (OTA Bank 0):**
+
 ```
   VMA = 0x17FFF400 + File Offset
   File Offset = VMA - 0x17FFF400
@@ -415,7 +395,7 @@ Located at file offset `0x000000` (and mirrored at `0x080000` following an OTA u
 | `0x10` | 4 B  | `0x0005F810` (391,184 B) | Code payload length (`code_len`). Total image size = `hdr_len + code_len` = **`0x60410` (394,256 B)**.                |
 | `0x14` | 2 B  | `0x6D0D` (`0d 6d`)       | **Code Payload CRC-16**: Modbus CRC-16 (`init=0xFFFF`, `poly=0xA001`) over `[0x0C00 : 0x60410]`.                      |
 | `0x1B` | 1 B  | `0x00`                   | Encryption flag (`bit 2`): `0` = unencrypted (`"Not encrypt firmware"`), bypassing OTP customer-ID decryption.        |
-| `0x1E` | 2 B  | `0x9971` (`71 99`)       | **Boot Header CRC-16**: Modbus CRC-16 over header bytes `[0x00 : 0x1E]` (must be computed *after* `0x14` is updated). |
+| `0x1E` | 2 B  | `0x9971` (`71 99`)       | **Boot Header CRC-16**: Modbus CRC-16 over header bytes `[0x00 : 0x1E]` (must be computed _after_ `0x14` is updated). |
 | `0x20` | 1 B  | `0x01`                   | SPI Info header marker (checked by `0x1802a66c`).                                                                     |
 | `0x6A` | 1 B  | `0x02`                   | Firmware Info header marker (checked by `0x1802a66c`).                                                                |
 | `0x78` | 2 B  | `0x8410` (33,808)        | `ota_version` counter; ROM boots whichever bank (`0x000000` or `0x080000`) has the higher valid `ota_version`.        |
@@ -449,13 +429,13 @@ Located at file offset `0x000000` (and mirrored at `0x080000` following an OTA u
 ##### Wi-Fi OTA Protocol (TCP Port `8060`)
 
 - **24-Byte Start Command (`0x180105a6`):**
-   * `uint16_le` at `[0..1]` = `0x9999`, `uint16_le` at `[2..3]` = `0x2000` (`8192`), remaining 20 bytes `0x00`.
+  - `uint16_le` at `[0..1]` = `0x9999`, `uint16_le` at `[2..3]` = `0x2000` (`8192`), remaining 20 bytes `0x00`.
 - **201-Byte Firmware Header (`0x180105c8`):**
-   * Unaligned `uint32_le` at `[1..4]` = `file_size` (`394256` = `0x60410`); `[9..200]` = null-terminated ASCII filename.
+  - Unaligned `uint32_le` at `[1..4]` = `file_size` (`394256` = `0x60410`); `[9..200]` = null-terminated ASCII filename.
 - **Chunked Data Stream (`0x18010492`):**
-   * Repeated packets consisting of an **8-byte header** (`uint16_le chunk_idx`, `uint16_le total_chunks`, `uint32_le chunk_len <= 1460`) followed immediately by `chunk_len` raw firmware bytes.
+  - Repeated packets consisting of an **8-byte header** (`uint16_le chunk_idx`, `uint16_le total_chunks`, `uint32_le chunk_len <= 1460`) followed immediately by `chunk_len` raw firmware bytes.
 - **24-Byte Completion Reply (`0x1801060a`):**
-   * `uint32_le` at `[8..11]` = **`0x00000000`** on success (followed by automatic reboot in 1 s via `0x18013bd8`), or `0x0001FFFF` on error.
+  - `uint32_le` at `[8..11]` = **`0x00000000`** on success (followed by automatic reboot in 1 s via `0x18013bd8`), or `0x0001FFFF` on error.
 
 ##### Control & Provisioning Commands (UDP Port `50000`)
 
@@ -476,15 +456,14 @@ All UDP control packets use a 24-byte header (`99 99 <cmd> 10 d4 04 ...`) with a
 
 #### 5. Hardware Peripherals & Boot Defaults
 
-* **Image Sensor:** **BYD `BF20A6`** (I2C ID `0x20`, preset table index `9`, `640x480` @ `24 MHz` MCLK, 364 init registers at `0x180537a0`).
-* **IMU (Gyro/Accelerometer):** I2C device ID `0x11` (index `1`, 18 init registers), packed into the 24-byte `0x66` header of UDP port `8032` MJPEG packets.
-* **Wireless:** 2.4 GHz Wi-Fi (AP default `192.168.0.10`, Channel 11, SSID `AIR-ES-<last6mac>`) + BLE advertising (`has_ble: true`).
-* **Ghidra Import Settings:** Language `csky:LE:32:abiv2`, Base Address `0x17FFF400`, Length `0x60410` (or File Offset `0x0C00`, Length `0x5F810`, Base Address `0x18000000`).
-
+- **Image Sensor:** **BYD `BF20A6`** (I2C ID `0x20`, preset table index `9`, `640x480` @ `24 MHz` MCLK, 364 init registers at `0x180537a0`).
+- **IMU (Gyro/Accelerometer):** I2C device ID `0x11` (index `1`, 18 init registers), packed into the 24-byte `0x66` header of UDP port `8032` MJPEG packets.
+- **Wireless:** 2.4 GHz Wi-Fi (AP default `192.168.0.10`, Channel 11, SSID `AIR-ES-<last6mac>`) + BLE advertising (`has_ble: true`).
+- **Ghidra Import Settings:** Language `csky:LE:32:abiv2`, Base Address `0x17FFF400`, Length `0x60410` (or File Offset `0x0C00`, Length `0x5F810`, Base Address `0x18000000`).
 
 ## Device Reconfiguration
 
-These earcams seem to run a unified RTOS which can be reconfigured to be operated on multiple devices like Smart cameras, Baby monitors, Kids camera etc.. 
+These earcams seem to run a unified RTOS which can be reconfigured to be operated on multiple devices like Smart cameras, Baby monitors, Kids camera etc..
 By default, there is no way to reconfigure the device inside the provided android/ios apps. It simply connects to the camera's AP and listens to the video stream on a hardcoded UDP port. The following section will reveal all the hidden configuration and explains how to reconfigure your device.
 
 ---
@@ -502,12 +481,12 @@ Device settings, wireless credentials, and hardware activation flags reside in t
 
 #### Key `syscfg` JSON Parameters
 
-* `"factory"` (`bool`): When `true`, pauses normal startup and scans 50 times for factory test router `"ML_2.4G"`. Must be `false` for normal camera/gyro streaming.
-* `"wifi_mode"` (`int`): `0` = AP Mode (`192.168.0.10`, SSID `AIR-ES-<last6mac>`), `2` = STA Mode (connects to external router).
-* `"sta_ssid"` / `"sta_key"` (`string`): Target router SSID and WPA2 passphrase when `"wifi_mode": 2`.
-* `"mac"` (`string`): 12-character hex MAC address overriding the silicon eFuse MAC if non-zero.
-* `"has_ble"` (`bool`): Enables BLE advertising (`0x2B11` GATT service) alongside Wi-Fi.
-* `"cam_brightness"` (`int`): Camera sensor exposure/brightness level (`-1` = auto/default, `0`–`100` = manual).
+- `"factory"` (`bool`): When `true`, pauses normal startup and scans 50 times for factory test router `"ML_2.4G"`. Must be `false` for normal camera/gyro streaming.
+- `"wifi_mode"` (`int`): `0` = AP Mode (`192.168.0.10`, SSID `AIR-ES-<last6mac>`), `2` = STA Mode (connects to external router).
+- `"sta_ssid"` / `"sta_key"` (`string`): Target router SSID and WPA2 passphrase when `"wifi_mode": 2`.
+- `"mac"` (`string`): 12-character hex MAC address overriding the silicon eFuse MAC if non-zero.
+- `"has_ble"` (`bool`): Enables BLE advertising (`0x2B11` GATT service) alongside Wi-Fi.
+- `"cam_brightness"` (`int`): Camera sensor exposure/brightness level (`-1` = auto/default, `0`–`100` = manual).
 
 ---
 
@@ -533,10 +512,6 @@ All UDP control packets target `<DEVICE_IP>:50000` (default `192.168.0.10` in AP
 3. **Update `syscfg` Parameters (`cmd 0x61`):** Sends a null-terminated JSON string (e.g., `{"factory":false,"has_ble":true,"cam_brightness":-1}` or `{"wifi_mode":2,"sta_ssid":"...","sta_key":"..."}`) along with its 8-bit XOR checksum and length in the 24-byte header, committing the updated configuration to `0x0FE000` / `0x0FF000`.
 4. **Verify Configuration (`cmd 0x60`):** Queries `CMD_GET_BOARD_INFO` to confirm the persisted JSON state.
 
-
-
-
-
 ---
 
 ### 3. Method B: Reconfiguration via Bluetooth Low Energy (BLE)
@@ -545,12 +520,13 @@ When `"has_ble": true` is active in `syscfg`, the TXW816 exposes a vendor GATT s
 
 #### BLE GATT Service & Framing Specification
 
-* **Write Characteristic UUID:** `0x2B11` (Write Without Response / Write)
-* **Notify Characteristic UUID:** `0x2B10` (Device responses & status notifications)
-* **MTU Chunking Protocol:** Because the default BLE ATT MTU is 23 bytes (20-byte payload limit), larger commands (such as STA SSID/password payloads) are split into sequential 20-byte frames by the client and reassembled in the firmware's BLE RX buffer before passing to the command parser.
-* **Frame Structure & Checksum:**
-  * Uses the same `0x99 0x99` command framing and **8-bit XOR checksum** (`0x18013c34`) as the UDP dispatcher.
-  * When provisioning Wi-Fi STA credentials over BLE (`cmd 0x61` with `{"wifi_mode":2,"sta_ssid":"...","sta_key":"..."}`), the firmware saves the updated `syscfg` to `0x0FE000` / `0x0FF000` and triggers a soft reboot (`0x18013bd8`) to associate with the target router.
+- **Write Characteristic UUID:** `0x2B11` (Write Without Response / Write)
+- **Notify Characteristic UUID:** `0x2B10` (Device responses & status notifications)
+- **MTU Chunking Protocol:** Because the default BLE ATT MTU is 23 bytes (20-byte payload limit), larger commands (such as STA SSID/password payloads) are split into sequential 20-byte frames by the client and reassembled in the firmware's BLE RX buffer before passing to the command parser.
+- **Frame Structure & Checksum:**
+  - Uses the same `0x99 0x99` command framing and **8-bit XOR checksum** (`0x18013c34`) as the UDP dispatcher.
+  - When provisioning Wi-Fi STA credentials over BLE (`cmd 0x61` with `{"wifi_mode":2,"sta_ssid":"...","sta_key":"..."}`), the firmware saves the updated `syscfg` to `0x0FE000` / `0x0FF000` and triggers a soft reboot (`0x18013bd8`) to associate with the target router.
+
 ---
 
 ### 4. Method C: Firmware & Default Template Updates via Wi-Fi TCP OTA (Port `8060`)
@@ -561,8 +537,6 @@ When modifying firmware instructions or default fallback templates in `earcam2.b
 2. **Handshake & Streaming (`TCP 8060`):** Send the 24-byte start command (`99 99 00 20 ...`), the 201-byte firmware header (containing total byte length and filename), and sequential `<= 1460`-byte chunks prefixed with an 8-byte chunk header (`chunk_idx`, `total_chunks`, `chunk_len`).
 3. **Atomic Commit & Reboot:** Once the final chunk passes 256-byte read-back verification, the firmware increments `ota_version`, writes the `0x5A69` magic header to the alternate bank, returns status `0x00000000`, and reboots after 1 second.
 
-
-
 ---
 
 ### 5. Hardware Recovery & Cloning Matrix
@@ -571,22 +545,25 @@ When modifying firmware instructions or default fallback templates in `earcam2.b
 | :------------------------------------------------------------- | :------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Update firmware on an operational camera**                   | `wifi_ota.py` (TCP `8060`)                               | Alternates `OTA_NUM` (`0` $\leftrightarrow$ `1`), increments `ota_version`, and preserves `syscfg` and MAC license sectors.                                                                                                                                                                             |
 | **Switch between AP and STA Wi-Fi modes**                      | UDP `cmd 0x61` or BLE `0x2B11`                           | Updates `wifi_mode`, `sta_ssid`, and `sta_key` in `0x0FE000` / `0x0FF000`.                                                                                                                                                                                                                              |
-| **Reset forgotten STA credentials / unreachable IP (offline)** | **Hold Power button for 6 seconds**                      | Wipes `syscfg` (`0x0FE000`–`0x0FFFFF`) and reboots into default AP mode (`192.168.0.10` / `192.168.10.x`). Preserves OTA banks and MAC license sectors (`0x07D000` & `0x0FD000`). *(Note: On `earcam2.bin`, fallback JSON sets `"factory": true`, requiring `cmd 0x61` to restore `"factory": false`.)* |
+| **Reset forgotten STA credentials / unreachable IP (offline)** | **Hold Power button for 6 seconds**                      | Wipes `syscfg` (`0x0FE000`–`0x0FFFFF`) and reboots into default AP mode (`192.168.0.10` / `192.168.10.x`). Preserves OTA banks and MAC license sectors (`0x07D000` & `0x0FD000`). _(Note: On `earcam2.bin`, fallback JSON sets `"factory": true`, requiring `cmd 0x61` to restore `"factory": false`.)_ |
 | **Recover stream/gyro after a trimmed CK-Link flash**          | `wifi_provision.py` (`cmd 0x64` + `0x61`)                | Regenerates MAC license at `0x07D000` & `0x0FD000` and sets `"factory": false` over Wi-Fi.                                                                                                                                                                                                              |
 | **Provision a brand-new / cloned board with unique MAC**       | UDP `cmd 0x5A` $\rightarrow$ `0x64` $\rightarrow$ `0x61` | Syncs silicon eFuse MAC (`0x5A`), burns matching MAC license (`0x64`), and exits factory mode (`0x61`).                                                                                                                                                                                                 |
 | **Unbrick a failed boot / invalid CRC flash**                  | CK-Link full 1 MB flash (`0x000000`–`0x0FFFFF`)          | Must flash untrimmed 1 MB image (or recalculate nested CRC-16s at `0x14` & `0x1E` before flashing).                                                                                                                                                                                                     |
+
 ---
 
-## Reference Implementation 
+## Reference Implementation
 
 ### Configuration via Wifi & BLE: [`wifi_ble_configurator.py`](./Scripts/wifi_ble_configurator.py)
 
-- `Wifi_ble_configurator.py` can be used to generate the necessary packets for configuring device SSID, Password and Operation Mode. 
+- `Wifi_ble_configurator.py` can be used to generate the necessary packets for configuring device SSID, Password and Operation Mode.
 - It can generate packets for both Wi-Fi and BLE modes. Sending commands over Wi-Fi is quite easy once you've connected to the camera's AP (or once it has connected to your AP, if it's already operating in mode 2).
 - BLE, on the other hand, is a bit harder depending on your setup. If you're on Android/iOS, you can simply use the nRF Connect app and send 20-byte packets over the 0x2B11 UUID. The PC version of nRF Connect, however, relies on an external nRF device for communication rather than the computer's built-in Bluetooth. BlueZ's GATT client (bluetoothd) also failed to write, due to a bug in the camera's firmware — it replies with an error when BlueZ sends opcode 0x03. As a workaround, I had Claude write a Qt application that bypasses BlueZ's GATT client and speaks ATT directly over an L2CAP socket. It answers the device's MTU request, ignores the stray error response, and performs service, characteristic, and descriptor discovery itself.
 
 #### Configuration over Wifi
+
 For Wifi, The script generates a one-liner python code that can be directly copy-pasted into the terminal for configuration. Use argument `-h` for help/examples.
+
 ```sh
 python3 wifi_ble_configurator.py udp --wifi-mode 2 --sta-ssid "Test_router_2_4G" --sta-key "test@1234" --ip 192.168.0.10
 === UDP Port 50000 (cmd 0x61 CMD_SET_BOARD_INFO) ===
@@ -600,6 +577,7 @@ XOR Checksum  : 0x48 (72)
    python3 -c 'import socket; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.sendto(bytes.fromhex("99995810d40400000200000000000000e2b817c965216372"), ("192.168.0.10", 50000))'
 
 ```
+
 #### Configuration over BLE
 
 Configuration via BLE makes sense when the user does not want to disconnect from their router and connect to the camera's AP. Sending configuration over BLE will change the default AP mode to STA mode, letting the camera connect to your router's access point.
@@ -627,7 +605,7 @@ Packet #2 (16 bytes) -> Paste in nRF Connect (0x2B11):
 ### wifi OTA Update: [`wifi_ota.py`](./Scripts/./wifi_ota.py)
 
 ```sh
-python wifi_ota.py ../Firmware_dump/airlook_patched_ota.bin 
+python wifi_ota.py ../Firmware_dump/airlook_patched_ota.bin
 [*] Input dump size   : 394256 bytes (385.0 KB)
 [*] Header Magic      : 0x5A69 (expect 0x5A69)
 [*] Header + Code Len : 0xC00 (3072 B) + 0x5F810 (391184 B) = 0x60410 (394256 B)
@@ -646,24 +624,27 @@ python wifi_ota.py ../Firmware_dump/airlook_patched_ota.bin
 [+] SUCCESS! Camera reported 'OTA: Upgrade ok ###' (status=0x00000000) and is rebooting in 1s!
 
 ```
+
 ## Security & Practical Risk Assessment
 
 While reverse-engineering the TXW816 firmware reveals several unauthenticated network interfaces, the **practical real-world risk is low** when the device is used as intended—a short-duration, battery-powered local otoscope operating in its default Access Point (AP) mode.
 
 ### Key Observations (Default AP Operation)
 
-* **Open Local Wi-Fi & Stream (`UDP 8032` / `50000`):** In default AP mode (`wifi_mode: 0`), the hotspot (`AIR-ES-xxxxxx` / `iTiMO-xxxxxx`) is unencrypted and streams cleartext MJPEG frames over UDP port `8032`. For an ear-inspection camera, passive sniffing carries negligible privacy impact.
-* **Unauthenticated OTA & Config (`TCP 8060` / `UDP 50000`):** Both the firmware update socket (`TCP 8060`) and board configuration commands (`UDP 50000`) lack authentication, relying only on CRC-16 and 8-bit XOR checksums. While convenient for development and custom modding, a nearby attacker could theoretically alter settings or flash modified firmware during the brief window the AP is active.
-* **Persistent BLE Provisioning (`0x2B11`):** BLE advertising remains active even if the user switches the camera into Station (STA) mode (`wifi_mode: 2`). In STA mode, an adjacent attacker could use unauthenticated BLE writes (`0x2B11`) or UDP `cmd 0x60` (`CMD_GET_BOARD_INFO`) on the local LAN to extract stored router credentials (`sta_ssid` / `sta_key`) or hijack the Wi-Fi connection.
+- **Open Local Wi-Fi & Stream (`UDP 8032` / `50000`):** In default AP mode (`wifi_mode: 0`), the hotspot (`AIR-ES-xxxxxx` / `iTiMO-xxxxxx`) is unencrypted and streams cleartext MJPEG frames over UDP port `8032`. For an ear-inspection camera, passive sniffing carries negligible privacy impact.
+- **Unauthenticated OTA & Config (`TCP 8060` / `UDP 50000`):** Both the firmware update socket (`TCP 8060`) and board configuration commands (`UDP 50000`) lack authentication, relying only on CRC-16 and 8-bit XOR checksums. While convenient for development and custom modding, a nearby attacker could theoretically alter settings or flash modified firmware during the brief window the AP is active.
+- **Persistent BLE Provisioning (`0x2B11`):** BLE advertising remains active even if the user switches the camera into Station (STA) mode (`wifi_mode: 2`). In STA mode, an adjacent attacker could use unauthenticated BLE writes (`0x2B11`) or UDP `cmd 0x60` (`CMD_GET_BOARD_INFO`) on the local LAN to extract stored router credentials (`sta_ssid` / `sta_key`) or hijack the Wi-Fi connection.
 
 ### Optional Hardening (If Using STA Mode)
 
 For standard AP usage, no changes are necessary. If connecting the camera to a home router via STA mode (`wifi_mode: 2`), disable BLE (`{"has_ble":false}` via `cmd 0x61`) after provisioning and place the device on an isolated guest/IoT Wi-Fi network so local LAN clients cannot query `cmd 0x60` for router credentials.
 
 ## Android App Usage
+
 The Android app is a simple Kotlin implementation based on all the findings above. It doesn't require any sensitive permissions and is quite flexible for reconfiguration.
 
 ### Features
+
 - No location or network permission required.
 - Editable IP address, ports, and packet headers for cross-compatibility.
 - Accelerometer and LED control.
@@ -672,6 +653,7 @@ The Android app is a simple Kotlin implementation based on all the findings abov
 - Allows recording and image capture at native resolution (640 x 480).
 
 ### Usage
+
 - To use the app, the minimum requirement is knowing the camera's IP address. By default, in AP mode, these cameras will have either 192.168.0.10 or 192.168.1.10. To be certain, you can use an Android app like Network Analyzer to find the camera's IP — it's normally listed as an `lwip` device.
 - Click the Cfg button to open the settings, change the default IP in the Camera IP Address field, then scroll down and press Save.
 - The app should start streaming along with telemetry stats. If not, it means other settings need tweaking. You can identify the UDP ports using tools like PCAPdroid.
@@ -683,8 +665,106 @@ The Android app is a simple Kotlin implementation based on all the findings abov
   <i>&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp App usage and Native capture demo clips</i>.
 </p>
 
-## TODO: Make camera work with OpenTXW81x 
-Currently the device can run the opentxw81x firmware but needs to look into the camera support
+## Running OpenTXW81x (OpenBeken)
+
+OpenBeken is an open-source project aimed at freeing IoT devices from their cloud dependency, much like ESPHome or Tasmota. Although it initially targeted OpenBK7231 controllers, it has evolved into a multi-platform application supporting various niche Chinese controllers like the TXW81x series.
+
+OpenTXW81x and OpenBeken combined enable devices with TXW81x controllers to be accessible from MQTT or the webpage and enable streaming video/audio over RTSP. OpenTXW81x seems to be aimed at A7-type camera devices, which usually have TXW817 controllers. TXW816 and TXW817 are nearly identical and should run the firmware without much hassle.
+Currently, OpenTXW81x supports various common camera modules but not the BF20A6. Thankfully there is already an implementation of this sensor in the esp32-camera repo, and combined with the device's I2C capture and the datasheet, I was able to generate a working patch file with the help of Claude.
+
+<p float = "left">
+  <img src="./Pics/D5_D6_not_swapped.png" width="45.5%" style="margin-right: 20px;"/>
+  <img src="./Pics/Vertical_bar_test.png" width = "50%"  />
+</p>
+ 
+This worked on the first try, but the camera output was a bit off. It was as if the device had a solarized filter on. Without realizing that it is a simple data line swap, I wasted quite a bit of time tweaking registers. After expending the daily limit on Claude, I turned to Gemini, which suggested turning on the test pattern on the sensor itself. This was enough to spot the fault, and after another patch, everything was fixed.
+ 
+![D5_D6_swapped](./Pics/D5_D6_Corrected.png)
+ 
+ 
+You can try out this firmware by flashing the attached binary [`OpenTXW81X_dev.bin`](/Firmware_dump/OpenTXW81X_dev.bin) via Ck-link. Currently, the firmware lacks any power latching code and should be implemented via autoexec.bat after booting. This firmware assumes that your MCU is powered ON (LDO EN pulled HIGH or Power button pressed).
+
+> The uart TX and RX pins are also swapped, connect your USB-UART's RX to devices RX pad with baud setting of 921600.
+ 
+While at it, I also implemented functions to read from and write to the camera's I2C registers, which allow tweaking the settings. Here is the summarized register table extracted from the datasheet. Although not tested on other sensors, it should work on devices with both the 8-bit and 16-bit addresses.
+ 
+### BYD BF20A6 Live Register Tuning Reference
+ 
+All registers below can be written or read live from the OpenBeken console using `CamSetReg <reg> <val>` and `CamGetReg <reg>` (7-bit I2C address `0x6E`).
+ 
+#### Image Look (Brightness, Contrast, Color, Sharpness)
+ 
+| Register        | Name                        | Init / Default  | Description & Example Values                                                                                                              |
+| :-------------- | :-------------------------- | :-------------: | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| `0x6F`          | `BRIGHT_ALL`                |  `0x00` (def)   | Global brightness offset. Bit 6 = sign (`1` = `+`, `0` = `-`), bits `[5:0]` = magnitude. Try `0x58` (+24) or `0x18` (-24).                |
+| `0xD6`          | `Y_COEF`                    |     `0x88`      | Contrast multiplier (`0x80` = 1.0x). Try `0x60` (soft) to `0xB0` (high contrast).                                                         |
+| `0xB1` / `0xB2` | `CB_COEF_NF` / `CR_COEF_NF` | `0xC8` / `0xC0` | Color saturation (normal light). `0x00` = monochrome, `0x60` = muted, `0xF0` = vivid.                                                     |
+| `0x78`          | `EgeCtr2`                   |     `0x12`      | Edge sharpening gain (high nibble = positive edges, low nibble = negative edges). Try `0x00` (off) to `0x55` (crisp).                     |
+| `0x70`          | `IntCtr`                    |  `0x0F` (def)   | Spatial filter toggles (`1` = on): Bit 3 Edge, Bit 2 Cluster, Bit 1 Bad-Pixel, Bit 0 LPF Denoise. Try `0x00` for unfiltered detail/noise. |
+ 
+#### Exposure, Gain & White Balance
+ 
+| Register      | Name                           |      Init / Default      | Description & Example Values                                                                                                                      |
+| :------------ | :----------------------------- | :----------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0x24`        | `AE_TAR1`                      |          `0x3C`          | Auto-exposure target brightness. Try `0x28` (darker, preserves highlights) to `0x60` (brighter).                                                  |
+| `0x86`        | `GLB_MAX3D`                    |          `0x30`          | Max AGC gain ceiling in dim light. Bump to `0x60`–`0x80` for brighter low-light viewing (more noise).                                             |
+| `0x13`        | `COM8`                         |          `0x05`          | AE/AGC control: Bit 3 = manual `GLB_GAIN0`, Bit 2 = AGC, Bit 1 = digital gain, Bit 0 = AEC. Write `0x08` to lock exposure and enable manual gain. |
+| `0x87`        | `GLB_GAIN0`                    |          `0x18`          | Manual analog global gain (active when `0x13` = `0x08`). Sweep `0x10`–`0x60`.                                                                     |
+| `0x99`        | `DIG_GAIN_I2C`                 |       `0x10` (def)       | Digital gain multiplier (enable Bit 1 in `0x13` if needed).                                                                                       |
+| `0xA0`        | `AWB_CTR_SET`                  |          `0x09`          | Bit 0 enables Auto White Balance. Write `0x08` to freeze AWB, then tune `0x01` (`BLUE_GAIN`, init `0x1A`) and `0x02` (`RED_GAIN`, init `0x15`).   |
+| `0x34`–`0x36` | `R_COEF` / `G_COEF` / `B_COEF` | `0x48` / `0x40` / `0x40` | Radial lens-shading correction per channel. Set all three to `0x00` to see raw lens vignetting.                                                   |
+ 
+#### Effects, Orientation & ISP Debug Modes
+ 
+| Register | Name        | Init / Default | Description & Example Values                                                                                                                                            |
+| :------- | :---------- | :------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0x4A`   | `SC_CNTL0D` |     `0x00`     | Orientation: Bit 3 = Horizontal Mirror, Bit 2 = Vertical Flip (`0x04` flip, `0x08` mirror, `0x0C` 180°).                                                                |
+| `0x15`   | `COM1`      |  `0x00` (def)  | Bit 1 (`0x02`) enables negative image mode; Bit 0 (`0x01`) enables negative pixel.                                                                                      |
+| `0xF1`   | `ISPBYPS`   |  `0x00` (def)  | ISP stage bypass (`1` = disable): Bit 6 Contrast, Bit 5 Saturation, Bit 3 Color Matrix, Bit 1 Gamma, Bit 0 Lens Shading.                                                |
+| `0xEF`   | `SKIN_CTR`  |  `0x04` (def)  | On-chip skin detector. Write `0x05` to mask everything except skin tones; `0x06` highlights AWB white pixels.                                                           |
+| `0xB6`   | `TEST_MODE` |  `0x00` (def)  | Built-in test patterns: `0x00` normal, `0x01` vertical bars, `0x10` horizontal bars, `0x20` vertical ramp, `0x30` horizontal ramp, `0x40` solid fill (value in `0xB7`). |
+ 
+#### Live Read-Only Telemetry (`CamGetReg`)
+ 
+| Register        | Name                             | Access | Description                                      |
+| :-------------- | :-------------------------------- | :----: | :----------------------------------------------- |
+| `0x88`          | `Y_AVER`                         |   RO   | Current frame average luminance (`0x00`–`0xFF`). |
+| `0x8C` / `0x8D` | `INT_TIM[12:8]` / `INT_TIM[7:0]` |   RO   | Active 13-bit integration (shutter) time.        |
+| `0x06` / `0x07` | `DARKE_AVER` / `DARKO_AVER`      |   RO   | Live dark-row black levels (even / odd columns). |
+| `0xFC` / `0xFD` | `PIDH` / `PIDL`                  |   RO   | Product ID (`0x20` / `0xA6`).                    |
+ 
+> **Tip:** Writing `CamSetReg 0xF2 0x01` triggers a soft reset back to raw silicon defaults (not the driver init table); reboot the device to restore the tuned init values.
+#### Example Usage
+```
+startDriver TXWCAM
+TXWCAM_SwapD5D6 1
+CamGetReg 0xFC
+CamSetReg 0xB6 0x20
+```
+> Currently, the changes are not merged with the main branches of OpenBK7231T and OpenTXW81x. If you want to compile the code yourself, check out the forked versions of the repos here:
+[`Openbeken_fork`](https://github.com/nand2624/OpenBK7231T_App), [`OpenTXW81x_fork`](https://github.com/nand2624/txw81xcam)
+ 
+### Instructions for compiling locally
+Currently, the changes are not merged with the main branches of OpenBK7231T and OpenTXW81x. It is advised to flash the provided binary. If you'd like to compile the binaries locally instead, check out the instructions below.
+```sh
+  $ mkdir OpenTXW_Git && cd OpenTXW_Git
+  $ git clone https://github.com/nand2624/OpenBK7231T_App && cd OpenBK7231T_App
+  $ git switch OpenEarCam
+
+  # The main repo's Makefile still points at the upstream OpenTXW81X submodule,
+  # which doesn't have the BF20A6/D5-D6 fixes. Comment out its forced
+  # "git submodule update" call so it won't overwrite the fork we clone below.
+  $ sed -i '\|git submodule update --init --recursive --depth=1 sdk/OpenTXW81X|s/^/#/' Makefile
+
+  # Swap the default submodule folder for this fork, which has the patches applied
+  $ cd sdk/
+  $ git clone https://github.com/nand2624/txw81xcam && rm -r OpenTXW81X/ && mv txw81xcam OpenTXW81X && cd OpenTXW81X
+  $ git switch OpenEarCam
+  $ cd ../../
+
+  $ make APP_VERSION=dev OpenTXW81X 
+  # The binaries should be saved in output folder.
+```
 
 ## References
 
@@ -705,8 +785,6 @@ Currently the device can run the opentxw81x firmware but needs to look into the 
   - https://www.xrvm.cn/community/download?id=4453644425750450176 (Debug-server)
   - https://www.xrvm.cn/community/download?id=4478329920585535488 (CDK)
 
-
 ## Disclaimer
 
 This project is for educational/research purposes on hardware I legally own. Any vulnerabilities found are documented for defensive/informational purposes. This repository does not endorse unauthorized access to devices you do not own or lack permission to test.
-

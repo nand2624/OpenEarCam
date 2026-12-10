@@ -1,0 +1,379 @@
+01:24:41:407 -> [0]28 e0 00 00 00 00 00 00
+01:24:41:407 -> [0]00 00 00 00 00 00 00 00
+01:24:41:407 -> [0]08 17 68 09 b6 87 56 47
+01:24:41:408 -> [0]86 a5 89 77 64 67 00 00
+01:24:41:408 -> [0]80 00 b2 02 a0 1d 00 00
+01:24:41:408 -> [0]00 1d 00 00 07 02 00 00
+01:24:41:408 -> [0]00 00 00 00 07 10 05 00
+01:24:41:409 -> [0]00 00 00 40 00 00 00 00
+01:24:41:409 -> [0]00 00 00 00 00 00 00 ee
+01:24:41:409 -> [0]fa d1 c1 18 8c 21 00 02
+01:24:41:410 -> [0]10 00 02 00 dc 0d 06 07
+01:24:41:410 -> [0]02 04 03 03 0f e0 06 08
+01:24:41:410 -> [0]08 00 0c 06 08 1f 00 17
+01:24:41:411 -> [0]00 02 b0 00 00 00 00 08
+01:24:41:411 -> [0]00 00 00 00 00 f1 03 00
+01:24:41:411 -> [0]f0 3c 00
+01:24:41:411 -> [0]cpu   clk: 240 
+01:24:41:412 -> [0]flash clk: 60 
+01:24:41:412 -> [0]psram clk: 0 
+01:24:41:412 -> [0]validity: 1676400d
+01:24:41:412 -> [0][OTA_MSG] OTA_NUM:0  ota_version:36533       run_addr:0
+01:24:41:413 -> 
+01:24:41:413 -> ** hgSDK-v2.5.3.7-36533, app-0, build time:Dec  4 2026 23:00:48 **(minilib)
+01:24:41:414 -> **   libwifi v2.5.3-36483, build time:Aug 13 2025 15:29:39
+01:24:41:414 -> **   liblmac v2.5.3-36532, build time:Aug 14 2025 09:59:59
+01:24:41:415 -> **   libcore v2.5.3-36533, build time:Aug 14 2025 10:19:16
+01:24:41:416 -> **   libflash v2.5.3-36533, build time:Aug 14 2025 10:19:17
+01:24:41:416 -> **   libnetutils v2.5.3-36533, build time:Aug 14 2025 10:19:36
+01:24:41:417 -> **   libcommon v2.5.3-36533, build time:Aug 14 2025 10:19:20
+01:24:41:418 -> **   libosal v2.5.3-36533, build time:Aug 14 2025 10:19:15
+01:24:41:418 -> **   libatcmd v2.5.3-36533, build time:Aug 14 2025 10:19:20
+01:24:41:419 -> ------------------------------------------------------------------
+01:24:41:420 -> [0] ------- system restart fault -----------
+01:24:41:420 -> [0][soft_reset]
+01:24:41:420 -> [0] ------- lvd fault -----------
+01:24:41:421 -> [0] ---------------------------------------
+01:24:41:422 -> [1]freemem:212032
+01:24:41:422 -> [1]skbpool init, total:10240 (0x2000f5c4~0x20011dc4), max per:80%
+01:24:42:056 -> eloop_init:289::start
+01:24:42:057 -> OpenTXW81X, version dev
+01:24:42:057 -> Entering initLog()...Commands registered!initLog() done!Main_Init_Before_Delay
+01:24:42:060 -> user_eloop_run:312::run
+01:24:42:072 -> Main_Init_Before_Delay done
+01:24:42:073 -> Main_Init_Delay
+01:24:42:073 -> Main_Init_Delay done
+01:24:42:074 -> Info:MAIN:Main_Init_Before_Delay
+01:24:42:075 -> Warn:CFG:CFG_InitAndLoad: Correct config has been loaded wit[656]mmpool3: align=4
+01:24:42:076 -> [656]custom mem sram:59980
+01:24:42:077 -> JPG start
+01:24:42:077 -> [657]csi_test start,iic init
+01:24:42:078 -> [657]iic init finish,sensor reset & set sensor clk into 8M
+01:24:42:078 -> hgdvp_set_baudrate:clock:480000000
+01:24:42:079 -> h 15 changes count.
+01:24:42:079 -> Info:NTP:CLO[661]set sensor finish ,Auto Check sensor id
+01:24:42:082 -> [661]SID: id=0xff expect=0x9b addr8={0x42,0x43} addr7=0x21 reg=0x00
+01:24:42:083 -> [663]SID: id=0xff expect=0xa0 addr8={0x42,0x43} addr7=0x21 reg=0x00
+01:24:42:084 -> [664]SID: id=0xff expect=0xbb addr8={0x66,0x67} addr7=0x33 reg=0xf0
+01:24:42:085 -> [665]SID: id=0xff expect=0x10 addr8={0x42,0x43} addr7=0x21 reg=0xf1
+01:24:42:086 -> [666]SID: id=0xff expect=0x9d addr8={0x42,0x43} addr7=0x21 reg=0xf0
+01:24:42:087 -> [667]preset table num:2
+01:24:42:088 -> [667]SID: id=0xff expect=0xc0 addr8={0x62,0x63} addr7=0x31 reg=0x00
+01:24:42:089 -> [669]SID: id=0x20 expect=0x3a addr8={0xdc,0xdd} addr7=0x6e reg=0xfc
+01:24:42:090 -> [670]SID: id=0x20 expect=0x20 addr8={0xdc,0xdd} addr7=0x6e reg=0xfc
+01:24:42:091 -> [670]sensor driver match: name=bf20a6 id=0x20 num=7 addr7=0x6e mclk=24000000 pix=640x480
+01:24:42:092 -> [671]Auto Check sensor id finish
+01:24:42:092 -> [672]mclk:24000000MHz
+01:24:42:093 -> hgdvp_set_baudrate:clock:480000000
+01:24:42:093 -> [672]init:18070520 u8Addrbytnum:1,u8Databytnum:1
+01:24:42:094 -> [673]SENSER....init
+01:24:42:127 -> [707]init table num:264
+01:24:42:127 -> [707]SENSR ident ok:640*480
+01:24:42:127 -> [707]csi init start  --
+01:24:42:128 -> [708]csi set size ====>640*480
+01:24:42:129 -> [708]csi dvp_size_set
+01:24:42:129 -> [708]csi IRQ init
+01:24:42:129 -> [709]dvpirq_register:1 1801f1dc  1801f1dc
+01:24:42:129 -> [709]dvpirq_register:0 1801f1c8  1801f1c8
+01:24:42:130 -> [710]vppirq_register:0 1801f00c  1801f00c
+01:24:42:130 -> [710]vppirq_register:1 1801efc0  1801efc0
+01:24:42:131 -> [711]vppirq_register:2 1801f008  1801f008
+01:24:42:131 -> [711]vppirq_register:3 1801f198  1801f198
+01:24:42:132 -> [711]vppirq_register:4 1801f1ac  1801f1ac
+01:24:42:132 -> [712]vppirq_register:5 1801eff8  1801eff8
+01:24:42:133 -> [712]vppirq_register:6 1801efe8  1801efe8
+01:24:42:133 -> [713]vppirq_register:7 1801efd0  1801efd0
+01:24:42:134 -> [713]csi IRQ init finish,start get data
+01:24:42:137 -> [717]audio power on
+01:24:42:140 -> [720]auadc power on
+01:24:42:141 -> [721]audio efuse aubias_sel_vref100_vdd: 0
+01:24:42:142 -> [721]audio efuse aubias_sel_vcmau_vdd: 0
+01:24:42:142 -> [722]audio efuse aubias_sel_vcc27au_vdd: 0
+01:24:42:143 -> [722]audio ic aubias_sel_vref100_vdd: 10
+01:24:42:143 -> [723]audio ic aubias_sel_vcmau_vdd: 8
+01:24:42:143 -> [723]audio ic aubias_sel_vcc27au_vdd: 4
+01:24:42:145 -> port:7070       fd:3
+01:24:42:145 -> [724]set_video_track:362
+01:24:42:145 -> [725]set_video_track source->track[t]:0 rtp:2002E398
+01:24:42:146 -> [725]live audio_ex:2002E348
+01:24:42:146 -> [726]set_video_track:362
+01:24:42:146 -> [726]set_video_track source->track[t]:0 rtp:2002EA1C
+01:24:42:148 -> CK driver initialized.
+01:24:42:149 -> Error:CMD:lfs is absent
+01:24:42:149 -> Info:MAIN:Driver Battery is not known in this build.
+01:24:42:150 -> Info:MAIN:Available drivers: 
+01:24:42:159 -> Info:MAIN:NTP
+01:24:42:159 -> Info:MAIN:, TXWCAM
+01:24:42:160 -> Info:GEN:PIN_SetupPins pins have been set up.
+01:24:42:160 -> Info:MAIN:Main_Init_Before_Delay done
+01:24:42:170 -> Info:MAIN:Main_Init_Delay
+01:24:42:170 -> Info:MAIN:Main_Init_Delay done
+01:24:42:171 -> Info:MAIN:Main_Init_After_Delay
+01:24:42:171 -> Info:MAIN:Using SSID [Myssid]
+01:24:42:171 -> Info:MAIN:Using Pass [********]
+01:24:42:181 -> Info:MQTT:MQTT_RegisterCallback called for bT txw81x6887B624/ subT txw81x6887B624/+/set
+01:24:42:182 -> Info:MQTT:MQTT_RegisterCallback called for bT txw81x/ subT txw81x/+/set
+01:24:42:193 -> Info:MQTT:MQTT_RegisterCallback called for bT cmnd/txw81x6887B624/ subT cmnd/txw81x6887B624/+
+01:24:42:203 -> Info:MQTT:MQTT_RegisterCallback called for bT cmnd/txw81x/ subT cmnd/txw81x/+
+01:24:42:204 -> Info:MQTT:MQTT_RegisterCallback called for bT txw81x6887B624/ subT txw81x6887B624/+/get
+01:24:42:215 -> Info:MQTT:MQTT_RegisterCallback called for bT homeassistant/ subT homeassistant/+
+01:24:42:225 -> Info:CMD:CMD_StartScript: started @startup at the beginning
+01:24:42:226 -> Info:MAIN:Starting TXWCAM.
+01:24:42:226 -> Info:HTTP:TCP server listening
+01:24:42:236 -> Info:MAIN:Started TXWCAM.
+01:24:42:237 -> Info:CMD:TXWCAM_SwapD5D6: ON (swapped)
+01:24:42:237 -> Error:CMD:LFS_ReadFile: lfs is absent
+01:24:42:247 -> Info:CMD:CMD_StartScript: failed to get file autoexec.bat
+01:24:42:248 -> Info:MAIN:Main_Init_After_Delay done
+01:24:43:147 -> Info:MAIN:Time 1, idle 0/s, free 82220, MQTT 0(0), bWifi 0, secondsWithNoPing -1, socks 4/20 
+01:24:44:148 -> Info:MAIN:Time 2, idle 0/s, free 82220, MQTT 0(0), bWifi 0, secondsWithNoPing -1, socks 4/20 
+01:24:45:149 -> Info:MAIN:Time 3, idle 0/s, free 82220, MQTT 0(0), bWifi 0, secondsWithNoPing -1, socks 4/20 
+01:24:46:150 -> Info:MAIN:Time 4, idle 0/s, free 82220, MQTT 0(0), bWifi 0, secondsWithNoPing -1, socks 4/20 
+01:24:47:147 -> [5728]lmac rx info size:40
+01:24:47:147 -> [5728]GAP0 : 2002f138
+01:24:47:148 -> [5728]GAP1 : 20033130
+01:24:47:148 -> [5728]lmac rx buff:2002f140, size:16368, hw rx buff size:9768, ampdu:6, max ampdu size:0
+01:24:47:149 -> [5729]lmac priv: 2003313c
+01:24:47:149 -> [5730]lmac tx  : 20033688
+01:24:47:149 -> [5730]lmac rx  : 20034884
+01:24:47:150 -> [5730]lmac ble rx: 00000000
+01:24:47:150 -> [5731]use AMPM DPD!
+01:24:47:153 -> [5734]time offset:0, 23
+01:24:47:154 -> [5734]lmac test: 20035030
+01:24:47:154 -> [5735]set_bss_bw: 20M
+01:24:47:154 -> [5735]lmac_bgn_lo_freq_set: 2432
+01:24:47:156 -> [5736]set rts_threshold =2304
+01:24:47:156 -> [5737]lmac set mac0 addr:08:17:68:87:b6:24
+01:24:47:157 -> [5737]ADKEY baud:239
+01:24:47:157 -> [5737]*** open ADC success!
+01:24:47:157 -> [5738]*** add success: ADC channel cnt = 1, name:257
+01:24:47:158 -> [5739]*** add success: ADC channel cnt = 2, name:258
+01:24:47:159 -> [5739]*** add success: ADC channel cnt = 3, name:262
+01:24:47:159 -> [5740]*** delete success: ADC channel cnt = 2
+01:24:47:162 -> [5743]regions(0)=0x0 cur_addr=0x20043224 size=1820 end=0x20043bfc
+01:24:47:178 -> rckhz= 84 rctrim= 0x3f TMRTRIM= 0x909381a
+01:24:47:329 -> [5910]INVALID PRIORITY
+01:24:47:330 -> Dsleep=0x20043224 dbg=0 mgk=0x727a1551 wkreason= 0
+01:24:47:331 -> rtc_calendar: 00:00:01 24-12-26,week-4
+01:24:47:332 -> [5912]lmac_bgn_lo_freq_set: 2412
+01:24:47:333 -> [5914]lmac_bgn_lo_freq_set: 2412
+01:24:47:334 -> [5915]set rts_threshold =1600
+01:24:47:335 -> [5916]set ac= 0 aifs= 2 cw_min= 15 cwmax= 1023 txop= 79
+01:24:47:335 -> [5916]set ac= 1 aifs= 6 cw_min= 15 cwmax= 1023 txop= 79
+01:24:47:336 -> [5917]set ac= 2 aifs= 1 cw_min= 7 cwmax= 15 txop= 128
+01:24:47:337 -> [5917]set ac= 3 aifs= 1 cw_min= 3 cwmax= 7 txop= 65
+01:24:47:337 -> [5918]ieee80211_sta_ioctl:73::set MAC 08:17:68:87:b6:24
+01:24:47:338 -> [5919]ieee80211_sta_ioctl:65::set channel 1
+01:24:47:339 -> [5920]ieee80211_sta_ioctl:19::set SSID=Myssid
+01:24:47:340 -> [5920]ieee80211_sta_ioctl:40::set KEYMGMT=4
+01:24:47:340 -> [5921]ieee80211_sta_ioctl:53::update PSK
+01:24:47:341 -> Info:MAIN:Time 5, idle 0/s, free 82220, MQTT 0(0), bWifi 0, secondsWithNoPing -1,[5923]lmac_bgn_lo_freq_set: 2412
+01:24:47:343 -> [5924]ieee80211_state:248::vif1 state WPA_DISCONNECTED -> WPA_AUTHENTICATING
+01:24:47:344 -> [5925]ieee80211_state:248::vif1 state WPA_AUTHENTICATING -> WPA_SCANNING
+01:24:47:345 -> [5926]lmac_bgn_lo_freq_set: 2412
+01:24:47:348 -> [5929]ieee80211_state:248::vif1 state WPA_SCANNING -> WPA_AUTHENTICATING
+01:24:47:349 -> [5930]ieee80211_state:248::vif1 state WPA_AUTHENTICATING -> WPA_SCANNING
+01:24:47:350 -> [5931]lmac_bgn_lo_freq_set: 2412
+01:24:47:352 -> [5933]ieee80211_sta_ioctl:40::set KEYMGMT=2
+01:24:47:353 -> [5973]lmac_bgn_lo_freq_set: 2437
+01:24:47:433 -> [6014]lmac_bgn_lo_freq_set: 2462
+01:24:47:474 -> [6055]lmac_bgn_lo_freq_set: 2417
+01:24:47:515 -> [6096]lmac_bgn_lo_freq_set: 2422
+01:24:47:556 -> [6137]lmac_bgn_lo_freq_set: 2427
+01:24:47:597 -> [6178]lmac_bgn_lo_freq_set: 2432
+01:24:47:638 -> [6219]lmac_bgn_lo_freq_set: 2442
+01:24:47:679 -> [6260]lmac_bgn_lo_freq_set: 2447
+01:24:47:720 -> [6301]lmac_bgn_lo_freq_set: 2452
+01:24:47:760 -> [6342]lmac_bgn_lo_freq_set: 2457
+01:24:47:802 -> [6383]lmac_bgn_lo_freq_set: 2467
+01:24:47:843 -> [6424]lmac_bgn_lo_freq_set: 2472
+01:24:47:884 -> [6465]lmac_bgn_lo_freq_set: 2484
+01:24:47:924 -> [6506]lmac_bgn_lo_freq_set: 2412
+01:24:47:926 -> [6507]ieee80211_scan_channel:42::scan done
+01:24:47:927 -> [6508]lmac_bgn_lo_freq_set: 2412
+01:24:47:928 -> [6509]ieee80211_state:248::vif1 state WPA_SCANNING -> WPA_AUTHENTICATING
+01:24:47:929 -> [6510]ieee80211_sta_select_bss:100::vif1 find Myssid [dc:ea:e7:b1:c2:33, rssi:-53,0] at channel 6 [SSID]
+01:24:47:931 -> [6512]ieee80211_sta_select_keymgmt:47::select keymgmt PSK
+01:24:47:931 -> [6512]lmac_bgn_lo_freq_set: 2437
+01:24:47:933 -> [6514]ieee80211_send_auth:225::vif1 send auth to dc:ea:e7:b1:c2:33 ...
+01:24:47:934 -> [6517]ieee80211_state:248::vif1 state WPA_AUTHENTICATING -> WPA_ASSOCIATING
+01:24:47:937 -> [6518]ieee80211_send_assoc_request:313::vif1 send assoc_req
+01:24:47:938 -> [6523]set ac= 0 aifs= 3 cw_min= 15 cwmax= 1023 txop= 0
+01:24:47:943 -> [6524]set ac= 1 aifs= 7 cw_min= 15 cwmax= 1023 txop= 0
+01:24:47:944 -> [6524]set ac= 2 aifs= 2 cw_min= 7 cwmax= 15 txop= 94
+01:24:47:945 -> [6525]set ac= 3 aifs= 2 cw_min= 3 cwmax= 7 txop= 47
+01:24:47:945 -> [6526]ieee80211_state:248::vif1 state WPA_ASSOCIATING -> WPA_ASSOCIATED
+01:24:47:946 -> [6527]ieee80211_sta_add:56::ieee80211_sta_add: dc:ea:e7:b1:c2:33
+01:24:47:947 -> [6528]lmac_bgn_add_sta: if:0, aid0, addr:dc:ea:e7:b1:c2:33[6528]rc_init: type= 3 mcs_mask= 0xffe
+01:24:47:948 -> bssid_set: priv= 0x20043224 bssid= dc:ea:e7:b1:c2:33 set= dc:ea:e7:b1:c2:33
+01:24:47:949 -> 
+01:24:47:949 -> [6530]lmac_bgn_set_aid = 2
+01:24:47:950 -> [6530]ieee80211_state:248::vif1 state WPA_ASSOCIATED -> WPA_4WAY_HANDSHAKE
+01:24:47:950 -> [6531]WPA: RX message 1 of 4-Way Handshake from dc:ea:e7:b1:c2:33 (ver=2)
+01:24:47:952 -> [6533]WPA: Sending EAPOL-Key 2/4
+01:24:48:057 -> [6638]ieee80211_state:248::vif1 state WPA_4WAY_HANDSHAKE -> WPA_AUTHENTICATING
+01:24:48:058 -> [6639]ieee80211_send_auth:225::vif1 send auth to dc:ea:e7:b1:c2:33 ...
+01:24:48:059 -> [6640]ieee80211_sta_ioctl:53::update PSK
+01:24:48:060 ->  0] at[6642]no t[6642]ieee80211_state:248::vif1 state WPA_AUTHENTICATING -> WPA_ASSOCIATING
+01:24:48:063 -> [6644]ieee80211_send_assoc_request:313::vif1 send assoc_req
+01:24:48:064 -> h0211_send_assoc_requ[6645]no this event(20005)...
+01:24:48:065 ->  channel 6 [SSID]
+01:24:48:066 -> gistered for wifi ch[6649]ieee80211_state:248::vif1 state WPA_ASSOCIATING -> WPA_ASSOCIATED
+01:24:48:069 -> [6650]ieee80211_sta_add:56::ieee80211_sta_add: dc:ea:e7:b1:c2:33
+01:24:48:070 -> [6651]lmac_bgn_add_sta: if:0, aid0, addr:dc:ea:e7:b1:c2:33[6651]rc_init: type= 3 mcs_mask= 0xffe
+01:24:48:071 -> bssid_set: priv= 0x20043224 bssid= dc:ea:e7:b1:c2:33 set= dc:ea:e7:b1:c2:33
+01:24:48:072 -> 
+01:24:48:072 -> [6653]lmac_bgn_set_aid = 2
+01:24:48:073 -> [6653]ieee80211_state:248::vif1 state WPA_ASSOCIATED -> WPA_4WAY_HANDSHAKE
+01:24:48:074 -> [6654]WPA: RX message 1 of 4-Way Handshake from dc:ea:e7:b1:c2:33 (ver=2)
+01:24:48:075 -> [6656]WPA: Sending EAPOL-Key 2/4
+01:24:48:077 -> anges
+01:24:48:077 -> Info:MAIN:Connecting to SSID [Myssid]
+01:24:48:077 -> Info:MAIN:Main_OnWiFiStatusChange - WIFI_STA_CONNECTING - 1
+01:24:48:078 -> Info:MAIN:Main_OnWiF[6663]WPA: RX message 3 of 4-Way Handshake from dc:ea:e7:b1:c2:33 (ver=2)
+01:24:48:083 -> [6664]WPA: Sending EAPOL-Key 4/4
+01:24:48:084 -> [6664]wpas_set_key:34::wpa SET key, cipher=0xfac04 flags=0x8 keylen=16 addr=dc:ea:e7:b1:c2:33[6666]lmac_bgn_set_key: cmd:0, MAC:dc:ea:e7:b1:c2:33
+01:24:48:086 -> [6666]    CCMP
+01:24:48:086 -> [6666]    PTK
+01:24:48:086 -> [6667]    key:0
+01:24:48:086 -> 65, 76, 38, 44, 68, 1b, e0, e5, a1, 8a, 21, 3c, de, bd, 8b, 50, 
+01:24:48:087 -> [6668]ieee80211_state:248::vif1 state WPA_4WAY_HANDSHAKE -> WPA_GROUP_HANDSHAKE
+01:24:48:088 -> RSN: received GTK in pairwise handshake: 01 00 f5 95 e7 2e f0 15 a3 ed 0a 5f 82 ee 4a d4 1a f7 
+01:24:48:089 -> [6670]wpas_set_key:34::wpa SET key, cipher=0xfac04 flags=0x100 keylen=16 addr=dc:ea:e7:b1:c2:33[6671]lmac_bgn_set_key: cmd:0, MAC:dc:ea:e7:b1:c2:33
+01:24:48:091 -> [6672]    CCMP
+01:24:48:091 -> [6672]    GTK
+01:24:48:091 -> [6672]    key:1
+01:24:48:092 -> f5, 95, e7, 2e, f0, 15, a3, ed, 0a, 5f, 82, ee, 4a, d4, 1a, f7, 
+01:24:48:092 -> [6673]ieee80211_state:248::vif1 state WPA_GROUP_HANDSHAKE -> WPA_COMPLETED(!)
+01:24:48:093 -> iStatusChange - WIFI_STA_CONNECTING - 1
+01:24:48:095 -> Info:MAIN:Main_OnWiFiStatusChange - WIFI_STA_CONNECTING - 1
+01:24:48:097 -> [6678]ieee80211_bss_disable:451::BSS Myssid dc:ea:e7:b1:c2:33 Enable
+01:24:48:099 -> Info:MAIN:Main_OnWiFiStatusChange - WIFI_STA_CONNECTED - 4
+01:24:48:154 -> Info:MAIN:Time 6, idle 0/s, free 48908, MQTT 0(0), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:48:156 -> Info:MAIN:Boot complete time reached (5 seconds)
+01:24:49:146 -> Info:MAIN:Time 7, idle 0/s, free 48852, MQTT 0(0), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:50:146 -> Info:MQTT:mqtt_host empty, not starting mqtt
+01:24:50:147 -> Info:MAIN:Time 8, idle 0/s, free 46240, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:51:147 -> Info:MAIN:Time 9, idle 0/s, free 46240, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:52:148 -> Info:MAIN:Time 10, idle 0/s, free 46240, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:52:161 -> --------------------
+01:24:52:161 -> local:08:17:68:87:b6:24 aid= 2
+01:24:52:162 ->     bios:2, pack:8 
+01:24:52:162 ->     pwr idx: 0
+01:24:52:162 ->     chip-temperature: 58
+01:24:52:162 ->     freq:2437, bg_rssi:-92
+01:24:52:163 ->     cca: -83, -73, -63
+01:24:52:163 ->     tx: txq:0, ps:0, tx_stat_q:0,
+01:24:52:163 ->         tx dma:41, total tx:10, retry:2, tx lost:0, tx err:0 tx_dly= 0:0 
+01:24:52:164 ->     rx: frms:121, data:26
+01:24:52:165 ->     throughput: tx: 264 bps, rx: 2.68 Kbps
+01:24:52:165 ->     max gain:7
+01:24:52:165 ->     ble en:0
+01:24:52:165 -> sta:dc:ea:e7:b1:c2:33, aid:0, rssi:-57, evm:-20, tx frm type:*3, tx mcs:*5, sgi:1, freq offset:3206
+01:24:52:166 ->     ifidx:0, MAC:08:17:68:87:b6:24
+01:24:52:167 -> 
+01:24:52:167 -> --------------------
+01:24:52:759 -> Info:MAIN:Main_OnWiFiStatusChange - WIFI_STA_CONNECTED - 4
+01:24:53:150 -> Info:MAIN:Time 11, idle 0/s, free 46240, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:54:152 -> Info:MAIN:Time 12, idle 0/s, free 46048, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:55:153 -> Info:MAIN:Time 13, idle 0/s, free 32996, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 5/20 
+01:24:56:153 -> Info:MAIN:Time 14, idle 0/s, free 24852, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 5/20 
+01:24:57:145 -> Info:MAIN:Time 15, idle 0/s, free 24844, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 5/20 
+01:24:57:160 -> --------------------
+01:24:57:160 -> local:08:17:68:87:b6:24 aid= 2
+01:24:57:161 ->     bios:2, pack:8 
+01:24:57:161 ->     pwr idx: 0
+01:24:57:161 ->     chip-temperature: 59
+01:24:57:161 ->     freq:2437, bg_rssi:-91
+01:24:57:162 ->     cca: -78, -68, -58
+01:24:57:162 ->     tx: txq:0, ps:0, tx_stat_q:0,
+01:24:57:163 ->         tx dma:43, total tx:43, retry:3, tx lost:0, tx err:0 tx_dly= 0:0 
+01:24:57:164 ->     rx: frms:137, data:34
+01:24:57:164 ->     throughput: tx: 7.25 Kbps, rx: 5.67 Kbps
+01:24:57:164 ->     max gain:7
+01:24:57:164 ->     ble en:0
+01:24:57:165 -> sta:dc:ea:e7:b1:c2:33, aid:0, rssi:-52, evm:-19, tx frm type:*3, tx mcs:*7, sgi:1, freq offset:3320
+01:24:57:166 ->     ifidx:0, MAC:08:17:68:87:b6:24
+01:24:57:166 -> 
+01:24:57:166 -> --------------------
+01:24:58:146 -> Info:MAIN:Time 16, idle 0/s, free 29236, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:24:59:149 -> Info:MAIN:Time 17, idle 0/s, free 45704, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:25:00:150 -> Info:MAIN:Time 18, idle 0/s, free 45704, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 4/20 
+01:25:00:378 -> do_accept  477
+01:25:00:379 -> do_accept c:20037E30
+01:25:00:379 -> do_read:372
+01:25:00:380 -> ===========OPTIONS=============
+01:25:00:380 -> RTSP/1.0 200 OK
+01:25:00:380 -> CSeq: 2
+01:25:00:380 -> Public: DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE
+01:25:00:381 -> 
+01:25:00:381 -> 
+01:25:00:385 -> do_read:372
+01:25:00:386 -> ===========DESCRIBE=============
+01:25:00:386 -> [18969]live_get_sdp:103 path:/webcam
+01:25:00:387 -> [18970]live_get_sdp:110
+01:25:00:387 -> [18970]� source->track[t]:2002E398      rtp:2002E5A4
+01:25:00:388 -> audio_sample_rate:0
+01:25:00:388 -> [18971]live_get_sdp:134
+01:25:00:389 -> RTSP/1.0 200 OK
+01:25:00:389 -> CSeq: 3
+01:25:00:389 -> Content-Base: rtsp://192.168.0.107:7070/webcam/
+01:25:00:389 -> Content-Type: application/sdp
+01:25:00:390 -> Content-Length: 186
+01:25:00:390 -> 
+01:25:00:390 -> 
+01:25:00:390 -> rtsp_teardown:147
+01:25:00:390 -> rtsp_release_event:132
+01:25:00:390 -> del_session session:200382D4
+01:25:00:394 -> do_read:372
+01:25:00:395 -> ===========SETUP=============
+01:25:00:396 -> [18979]jpg_is_online(jpeg_dev):0
+01:25:00:396 -> [18979]w:640    h:480
+01:25:00:397 -> [18979]mj1 open
+01:25:00:398 -> [18980]rtsp_live_thread:23
+01:25:00:398 -> RTSP/1.0 200 OK
+01:25:00:399 -> CSeq: 4
+01:25:00:399 -> Transport: RTP/AVP;unicast;client_port=43202-43203;server_port=53796-53797
+01:25:00:400 -> Session: 82838485868788898A8B8C8D8E8F90
+01:25:00:400 -> 
+01:25:00:400 -> 
+01:25:00:405 -> do_read:372
+01:25:00:406 -> ===========SETUP=============
+01:25:00:406 -> live thread already run:2003913C        2002E398
+01:25:00:407 -> audio_get_payload:85
+01:25:00:408 -> RTSP/1.0 200 OK
+01:25:00:408 -> CSeq: 5
+01:25:00:408 -> Transport: RTP/AVP;unicast;client_port=41504-41505;server_port=52612-52613
+01:25:00:409 -> Session: 82838485868788898A8B8C8D8E8F90
+01:25:00:410 -> 
+01:25:00:410 -> 
+01:25:00:416 -> do_read:372
+01:25:00:417 -> ===========PLAY=============
+01:25:00:418 -> RTSP/1.0 200 OK
+01:25:00:418 -> CSeq: 6
+01:25:00:418 -> Session: 82838485868788898A8B8C8D8E8F90
+01:25:00:419 -> 
+01:25:00:419 -> 
+01:25:01:151 -> Info:MAIN:Time 19, idle 0/s, free 19308, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 10/20 
+01:25:02:145 -> Info:MAIN:Time 20, idle 0/s, free 23864, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 9/20 
+01:25:02:159 -> --------------------
+01:25:02:160 -> local:08:17:68:87:b6:24 aid= 2
+01:25:02:161 ->     bios:2, pack:8 
+01:25:02:161 ->     pwr idx: 0
+01:25:02:161 ->     chip-temperature: 60
+01:25:02:161 ->     freq:2437, bg_rssi:-91
+01:25:02:162 ->     cca: -85, -75, -65
+01:25:02:162 ->     tx: txq:0, ps:0, tx_stat_q:0,
+01:25:02:162 ->         tx dma:210, total tx:210, retry:65, tx lost:0, tx err:0 tx_dly= 0:0 
+01:25:02:163 ->     rx: frms:140, data:40
+01:25:02:164 ->     throughput: tx: 1.04 Mbps, rx: 4.31 Kbps
+01:25:02:165 ->     max gain:7
+01:25:02:165 ->     ble en:0
+01:25:02:165 -> sta:dc:ea:e7:b1:c2:33, aid:0, rssi:-59, evm:-26, tx frm type:*3, tx mcs:*7, sgi:1, freq offset:4168
+01:25:02:166 ->     ifidx:0, MAC:08:17:68:87:b6:24
+01:25:02:167 -> 
+01:25:02:167 -> --------------------
+01:25:03:144 -> Info:MAIN:Time 21, idle 0/s, free 22036, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 10/20 
+01:25:04:145 -> Info:MAIN:Time 22, idle 0/s, free 40676, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 9/20 
+01:25:05:147 -> Info:MAIN:Time 23, idle 0/s, free 40676, MQTT 0(1), bWifi 1, secondsWithNoPing -1, socks 9/20 
+---- Closed the serial port /dev/ttyUSB0 ----
